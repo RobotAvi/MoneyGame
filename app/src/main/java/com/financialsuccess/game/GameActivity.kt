@@ -411,12 +411,6 @@ class GameActivity : AppCompatActivity() {
             primaryText = "Купить",
             onPrimary = {
                 if (gameManager.buyAsset(deal)) {
-                    currentGameState?.player?.addFinancialEntry(
-                        FinancialEntryType.EXPENSE,
-                        FinancialCategory.ASSET_PURCHASE,
-                        -deal.downPayment,
-                        "Малая сделка: ${deal.name} (денежный поток: +${currencyFormat.format(deal.cashFlow)}/мес)"
-                    )
                     updateUI()
                     playSfx(sfxOk)
                     showMessage("Актив приобретён!")
@@ -441,12 +435,6 @@ class GameActivity : AppCompatActivity() {
             primaryText = "Купить",
             onPrimary = {
                 if (gameManager.buyAsset(deal)) {
-                    currentGameState?.player?.addFinancialEntry(
-                        FinancialEntryType.EXPENSE,
-                        FinancialCategory.ASSET_PURCHASE,
-                        -deal.downPayment,
-                        "Крупная сделка: ${deal.name} (денежный поток: +${currencyFormat.format(deal.cashFlow)}/мес)"
-                    )
                     updateUI()
                     playSfx(sfxOk)
                     showMessage("Актив приобретён!")
@@ -512,30 +500,20 @@ class GameActivity : AppCompatActivity() {
             event.contains("ребёнок") -> {
                 currentGameState?.player?.let { player ->
                     player.addChild()
-                    player.logExpense(
-                        FinancialCategory.CHILDREN,
-                        8000,
-                        "Рождение ребенка - дополнительные расходы 8000₽/мес"
-                    )
                     updateUI()
                 }
             }
             event.contains("Повышение") -> {
                 currentGameState?.player?.let { player ->
-                    val bonus = 5000
+                    val bonus = 10000
                     player.salary += bonus
                     player.updateTotalIncome()
-                    player.logIncome(
-                        FinancialCategory.BONUS,
-                        bonus,
-                        "Повышение зарплаты на ${currencyFormat.format(bonus)}"
-                    )
                     updateUI()
                 }
             }
             event.contains("Налоговая") -> {
                 currentGameState?.player?.let { player ->
-                    val taxAmount = 15000
+                    val taxAmount = 30000
                     player.logExpense(
                         FinancialCategory.TAXES,
                         taxAmount,
@@ -546,7 +524,7 @@ class GameActivity : AppCompatActivity() {
             }
             event.contains("Наследство") -> {
                 currentGameState?.player?.let { player ->
-                    val inheritanceAmount = 100000
+                    val inheritanceAmount = 500000
                     player.cash += inheritanceAmount
                     player.logIncome(
                         FinancialCategory.INHERITANCE,
@@ -795,7 +773,7 @@ class GameActivity : AppCompatActivity() {
                 ${player.investments.joinToString("\n") { "• ${it.name}: +${currencyFormat.format(it.expectedReturn)}/мес" }}
                 
                 📊 ОБЩИЙ ПАССИВНЫЙ ДОХОД:
-                ${currencyFormat.format(player.passiveIncome + player.investments.sumOf { it.expectedReturn })}
+                ${currencyFormat.format(player.passiveIncome)}
             """.trimIndent()
             
             AlertDialog.Builder(this)
