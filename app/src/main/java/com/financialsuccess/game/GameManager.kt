@@ -36,7 +36,7 @@ class GameManager {
         // Добавляем начальную запись в журнал
         player.logIncome(
             FinancialCategory.GAME_START,
-            5000,
+            player.cash,
             "Начальный капитал для старта игры"
         )
         
