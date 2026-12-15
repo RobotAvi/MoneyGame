@@ -86,7 +86,7 @@ data class Player(
     }
 
     fun getNetWorth(): Int = 
-        assets.sumOf { it.value } - liabilities.sumOf { it.amount }
+        cash + assets.sumOf { it.value } + investments.sumOf { it.cost } - liabilities.sumOf { it.amount }
     
     fun getCashFlow(): Int = 
         totalIncome + passiveIncome - totalExpenses
@@ -134,7 +134,7 @@ data class Player(
     
     // Добавить ребенка (увеличивает расходы)
     fun addChild() {
-        childrenExpenses += 18000 // 18000 рублей на ребенка в месяц
+        childrenCount++
         updateTotalExpenses()
     }
     
@@ -244,9 +244,6 @@ data class Player(
             realDate = realDate
         )
         financialJournal.add(entry)
-        if (financialJournal.size > 500) {
-            financialJournal.removeAt(0)
-        }
     }
     
     // Логировать доход
